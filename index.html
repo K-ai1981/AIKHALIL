@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Color Pop To‑Dos</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 class="title">Color Pop To‑Dos</h1>
+          <div class="subtitle">A bright, tabbed to‑do website — no frameworks</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Main tabs">
+        <button role="tab" aria-selected="true" data-tab="tasks" class="tab">Tasks</button>
+        <button role="tab" aria-selected="false" data-tab="insights" class="tab">Insights</button>
+        <button role="tab" aria-selected="false" data-tab="settings" class="tab">Settings</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- Tasks view -->
+      <section id="view-tasks" class="view view-active" aria-labelledby="tab-tasks">
+        <div class="left">
+          <div class="composer card">
+            <div class="composer-head">
+              <div class="composer-icon"></div>
+              <div>
+                <div class="composer-title">Add a task</div>
+                <div class="composer-sub">Make it specific and small.</div>
+              </div>
+              <button id="add-btn" class="btn primary">Add</button>
+            </div>
+
+            <form id="task-form" class="composer-form" onsubmit="return false;" aria-label="Add task form">
+              <label>Title <input id="f-title" required placeholder="e.g., Email the design notes" /></label>
+              <label>Notes <textarea id="f-notes" rows="2" placeholder="Optional details…"></textarea></label>
+              <div class="row">
+                <label>Priority
+                  <select id="f-priority">
+                    <option value="low">Low</option>
+                    <option value="med" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </label>
+                <label>Due <input id="f-due" type="date" /></label>
+              </div>
+              <label>Tags (comma-separated) <input id="f-tags" placeholder="work, home" /></label>
+              <label>Color</label>
+              <div id="f-colors" class="colors" role="radiogroup" aria-label="Choose color">
+                <button type="button" data-color="violet" class="color sw-violet" aria-checked="true" role="radio"></button>
+                <button type="button" data-color="sky" class="color sw-sky" role="radio"></button>
+                <button type="button" data-color="lime" class="color sw-lime" role="radio"></button>
+                <button type="button" data-color="amber" class="color sw-amber" role="radio"></button>
+                <button type="button" data-color="rose" class="color sw-rose" role="radio"></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="controls card">
+            <div class="ctrl-left">
+              <div class="search">
+                <input id="q" placeholder="Search tasks, notes, tags…" aria-label="Search" />
+              </div>
+              <select id="filter" aria-label="Filter tasks">
+                <option value="all">All</option>
+                <option value="open">Open</option>
+                <option value="done">Done</option>
+              </select>
+              <select id="sort" aria-label="Sort tasks">
+                <option value="smart">Smart</option>
+                <option value="due">Due</option>
+                <option value="priority">Priority</option>
+                <option value="created">Newest</option>
+              </select>
+            </div>
+            <div class="ctrl-right">
+              <button id="clear-done" class="btn">Clear done</button>
+              <div class="counts">Showing <span id="showing">0</span> of <span id="total">0</span></div>
+            </div>
+          </div>
+
+          <div id="list" class="card list" aria-live="polite"></div>
+        </div>
+
+        <aside id="detail" class="detail card" aria-hidden="true">
+          <div id="detail-inner"></div>
+        </aside>
+      </section>
+
+      <!-- Insights view -->
+      <section id="view-insights" class="view" aria-labelledby="tab-insights">
+        <div class="insights-grid">
+          <div class="card insight">
+            <div class="insight-head">Completion</div>
+            <div id="ins-completion" class="insight-body"></div>
+          </div>
+          <div class="card insight">
+            <div class="insight-head">Priority mix</div>
+            <div id="ins-priority" class="insight-body"></div>
+          </div>
+          <div class="card insight">
+            <div class="insight-head">Due dates</div>
+            <div id="ins-due" class="insight-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings view -->
+      <section id="view-settings" class="view" aria-labelledby="tab-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-head">Theme</div>
+            <div class="card-body">
+              <div id="s-colors" class="colors">
+                <button type="button" data-color="violet" class="color sw-violet" aria-pressed="true"></button>
+                <button type="button" data-color="sky" class="color sw-sky"></button>
+                <button type="button" data-color="lime" class="color sw-lime"></button>
+                <button type="button" data-color="amber" class="color sw-amber"></button>
+                <button type="button" data-color="rose" class="color sw-rose"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">Layout</div>
+            <div class="card-body">
+              <label class="toggle"><input id="compact" type="checkbox" /> Compact mode</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">Data</div>
+            <div class="card-body">
+              <button id="export" class="btn">Export JSON</button>
+              <label class="btn file">Import JSON<input id="import-file" type="file" accept="application/json" hidden /></label>
+              <button id="reset" class="btn danger">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Built with vanilla JS · Stored locally</footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
